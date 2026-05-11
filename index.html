@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recarga Royale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="hero">
+    <nav>
+      <h1>RECARGA ROYALE</h1>
+      <button>Entrar</button>
+    </nav>
+
+    <div class="hero-content">
+      <h2>Recarregue seus Diamantes</h2>
+      <p>Entrega rápida, segura e automática para sua conta.</p>
+      <a href="#planos" class="cta">Comprar Agora</a>
+    </div>
+  </header>
+
+  <section id="planos" class="cards">
+
+    <div class="card">
+      <h3>110 Diamantes</h3>
+      <p class="price">R$ 4,99</p>
+
+      <button onclick="comprar('110 Diamantes', 499)">
+        Comprar
+      </button>
+    </div>
+
+    <div class="card destaque">
+      <span>Mais Vendido</span>
+
+      <h3>341 Diamantes</h3>
+      <p class="price">R$ 14,99</p>
+
+      <button onclick="comprar('341 Diamantes', 1499)">
+        Comprar
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>572 Diamantes</h3>
+      <p class="price">R$ 24,99</p>
+
+      <button onclick="comprar('572 Diamantes', 2499)">
+        Comprar
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>1166 Diamantes</h3>
+      <p class="price">R$ 49,99</p>
+
+      <button onclick="comprar('1166 Diamantes', 4999)">
+        Comprar
+      </button>
+    </div>
+
+  </section>
+
+  <section class="info">
+
+    <h2>Como funciona?</h2>
+
+    <div class="steps">
+
+      <div>
+        <h4>1. Escolha o pacote</h4>
+        <p>Selecione a quantidade de diamantes desejada.</p>
+      </div>
+
+      <div>
+        <h4>2. Faça o pagamento</h4>
+        <p>Pague via PIX, cartão ou boleto.</p>
+      </div>
+
+      <div>
+        <h4>3. Receba na hora</h4>
+        <p>A recarga cai automaticamente na conta.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>
+      © 2026 Recarga Royale — Site demonstrativo inspirado em jogos Battle Royale.
+    </p>
+  </footer>
+
+  <script>
+
+    async function comprar(produto, valor) {
+
+      try {
+
+        const response = await fetch("http://localhost:3000/create-checkout-session", {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            product: produto,
+            amount: valor
+          })
+
+        });
+
+        const data = await response.json();
+
+        if (data.url) {
+
+          window.location.href = data.url;
+
+        } else {
+
+          alert("Erro ao gerar pagamento");
+          console.log(data);
+
+        }
+
+      } catch (error) {
+
+        console.error(error);
+        alert("Erro no servidor");
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
